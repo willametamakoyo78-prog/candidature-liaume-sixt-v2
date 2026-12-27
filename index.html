@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Candidature Liaume — SIXT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#161616;color:#eee;font-family:Arial,Helvetica,sans-serif;text-align:center;padding:18px 12px 32px}
+.toolbar{max-width:640px;margin:0 auto 14px}.copy{border:0;border-radius:999px;padding:13px 23px;background:#eb5d2b;color:#111;font-size:15px;font-weight:700;cursor:pointer}
+.hint{color:#ccc;font-size:14px;line-height:1.45;margin:10px 0 16px}#email-preview{max-width:640px;margin:0 auto;background:#f9f2e6;color:#111;text-align:left;overflow:hidden}
+#email-content{width:100%;border-collapse:collapse;background:#f9f2e6}#email-content img{display:block;width:100%;height:auto;border:0}
+.actions{padding:18px 16px 24px;text-align:center;background:#f9f2e6}.action-link{display:inline-block;margin:5px 4px;padding:12px 20px;border-radius:24px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold}
+.yes{background:#5b2b35;color:#fff}.no{background:#fff;color:#5b2b35;border:1px solid #5b2b35}
+.note{max-width:640px;margin:14px auto 0;color:#aaa;font-size:12px;line-height:1.5}
+</style></head><body>
+<div class="toolbar"><button class="copy" id="copy">Copier l'email</button><p class="hint" id="status">Clique sur le bouton, puis colle le contenu dans Gmail.</p></div>
+<div id="email-preview"><table id="email-content" role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" align="center" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse;background:#f9f2e6">
+<tr><td style="padding:0;font-size:0;line-height:0"><img src="bmw.gif" width="640" alt="BMW XM noire qui recule dans un parking" style="display:block;width:100%;max-width:640px;height:auto;border:0"></td></tr>
+<tr><td style="padding:0;font-size:0;line-height:0"><img src="tampon.gif" width="640" alt="Apprendre chez les meilleurs. Bonjour, je viens de terminer mon année de terminale et je vais poursuivre mes études supérieures dans le domaine de la santé. J’ai trois passions : la santé, le commerce et l’automobile. J’ai découvert les deux premières durant mon parcours, mais pas encore l’automobile. J’aimerais passer deux ou trois jours à vos côtés pour découvrir votre métier. Je serais content d’apprendre, même à travers les tâches les plus simples. Merci pour votre temps. Liaume, 06 64 90 78 93." style="display:block;width:100%;max-width:640px;height:auto;border:0"></td></tr>
+<tr><td class="actions" style="padding:18px 16px 24px;text-align:center;background:#f9f2e6">
+<a id="yes-link" href="#" style="display:inline-block;margin:5px 4px;padding:12px 20px;border-radius:24px;background:#5b2b35;color:#fff;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold">Oui, avec plaisir</a>
+<a id="no-link" href="#" style="display:inline-block;margin:5px 4px;padding:12px 20px;border-radius:24px;background:#fff;color:#5b2b35;border:1px solid #5b2b35;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold">Non, merci</a>
+</td></tr></table></div>
+<p class="note">Les boutons ouvrent un brouillon de réponse prérempli.</p>
+<script>
+const CONFIG={recipient:"liaumeliboue@gmail.com",company:"SIXT"};
+function composeLink(kind){
+ const positive=kind==="yes",subject="Re: Proposition de découverte de votre agence";
+ const body=positive
+ ? "Bonjour Liaume,\n\nNous vous remercions pour votre message. Ce serait avec plaisir que nous étudierions votre demande pour vous accueillir et vous faire découvrir notre activité.\n\nPourriez-vous nous communiquer vos disponibilités afin que nous puissions organiser cela ?\n\nBien cordialement,\nL'équipe "+CONFIG.company
+ : "Bonjour Liaume,\n\nNous vous remercions sincèrement pour votre intérêt et votre démarche. Malheureusement, nous ne sommes pas en mesure de vous accueillir actuellement.\n\nNous vous souhaitons une excellente continuation dans votre parcours.\n\nBien cordialement,\nL'équipe "+CONFIG.company;
+ return "mailto:"+CONFIG.recipient+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function refreshLinks(){document.getElementById("yes-link").href=composeLink("yes");document.getElementById("no-link").href=composeLink("no")}
+refreshLinks();
+document.getElementById("copy").addEventListener("click",async()=>{
+ const status=document.getElementById("status"),clone=document.getElementById("email-content").cloneNode(true);
+ clone.querySelectorAll("img").forEach(img=>img.src=new URL(img.getAttribute("src"),location.href).href);
+ clone.querySelectorAll("a").forEach(a=>{if(a.id==="yes-link")a.href=composeLink("yes");if(a.id==="no-link")a.href=composeLink("no")});
+ try{
+  if(!navigator.clipboard||!window.ClipboardItem)throw new Error("clipboard");
+  await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([clone.outerHTML],{type:"text/html"}),"text/plain":new Blob(["Candidature de Liaume — "+CONFIG.company],{type:"text/plain"})})]);
+  status.textContent="Email copié. Colle-le dans un nouveau message Gmail.";
+ }catch(e){status.textContent="Copie non disponible. Ouvre cette page en HTTPS avec Chrome, puis réessaie."}
+});
+</script></body></html>
